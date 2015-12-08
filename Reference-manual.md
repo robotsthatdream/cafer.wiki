@@ -11,11 +11,18 @@ The main element provided by CAFER is called _component_. A component is part of
 * Launch a node within the same namespace
 * Kill a node within the same namespace
 
-### Message exchange
+#### Message exchange
 
-The communication among the nodes is based on a message exchange using a topic called _/management_topic_. This topic is initialized by the same node that generates the namespace. This topic uses a type of message called [Management.msg](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/msg/Management.msg). Each component publishes its status to the _/management_topic_, and its subscribed to the same topic to receive the messages published by the other nodes. Each component defined the exchange rate with the management topic.
+The communication among the nodes is based on a message exchange using a topic called _/management_topic_. This topic is initialized by the same node that generates the namespace. This topic uses a type of message called [Management.msg](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/msg/Management.msg). Each component publishes its status to the _/management_topic_, and its subscribed to the same topic to receive the messages published by the other nodes. Each component defines its own exchange rate with the management topic.
 
-### Component specification
+#### CAFER common services
+
+When CAFER is initialed several services are available:
+
+* cafer/get_id : returns a unique ID for each node
+* ???
+
+## Component specification
 
 The class Component is implemented in the files [component.hpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/component.hpp) and [component.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/component.cpp)
 
@@ -29,3 +36,10 @@ class ClientDescriptor{
 };
 ```
 
+A component has a publisher and a subscriber connected to the topic _/management_topic_, using a specific rate for the exchange:
+
+```cpp
+boost::shared_ptr<ros::Rate> rate;
+boost::shared_ptr<ros::Subscriber> management_s;
+boost::shared_ptr<ros::Publisher> management_p;
+```
