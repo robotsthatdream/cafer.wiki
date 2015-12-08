@@ -7,7 +7,7 @@ CAFER (Cognitive Architecture Framework based on Evolutionary Robotics) is a rob
 The main element provided by CAFER is called _component_. A component is part of a node, allowing the node to communicate with other nodes within the same namespace. Using a component a node can:
 
 * Discover new nodes on the same namespace
-* Know the status (alive or dead) of other node within the same namespace
+* Know the status (alive or dead) of other node within the same namespace (_watchdog_)
 * Launch a node within the same namespace
 * Kill a node within the same namespace
 
@@ -42,4 +42,13 @@ A component has a publisher and a subscriber connected to the topic _/management
 boost::shared_ptr<ros::Rate> rate;
 boost::shared_ptr<ros::Subscriber> management_s;
 boost::shared_ptr<ros::Publisher> management_p;
+```
+
+A component stores the messages received by the subscriber into a map, including the timestamp of the message:
+
+```cpp
+
+typedef boost::unordered_map<ClientDescriptor, ros::Time, ClientDescriptorHasher> MapWatchDog_t;
+MapWatchDog_t map_watchdog;
+
 ```
