@@ -15,6 +15,20 @@ Using a component a node can:
 * Launch a node within the same namespace
 * Kill a node within the same namespace
 
+### Message exchange
+
+The message exchange is performed using a topic called _/management_topic_. This topic uses a type of message called [Management.msg](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/msg/Management.msg). Each component publishes its status to the _/management_topic_, and its subscribed to the same topic to receive the messages published by the other nodes. Each component defined the exchange rate with the management topic.
+
 ### Component specification
 
 The class Component is implemented in the files [component.hpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/component.hpp) and [component.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/component.cpp)
+
+The component descriptor is composed by a _namespace_, an _identifier_ and a _type_:
+
+`
+class ClientDescriptor{
+   std::string ns;
+   long int id;
+   std::string type;
+};
+`
