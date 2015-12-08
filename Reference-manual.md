@@ -10,7 +10,7 @@ The main element provided by CAFER is called _component_. A component is part of
 * Know the status (alive or dead) of other node (_watchdog_)
 * Launch a node 
 * Change the rate exchange of other node
-* Kill a node using two ways : (a) telling a node to kill itself, or (b) directly killing the node
+* Kill a node using two ways : (a) orders a node to kill itself, or (b) directly killing the node
 
 #### Message exchange
 
@@ -27,7 +27,7 @@ When CAFER is initialed several services are available:
 
 The class Component is implemented in the files [component.hpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/component.hpp) and [component.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/component.cpp)
 
-#### Component composition
+#### Component configuration
 
 The component descriptor is composed by a _namespace_, an unique _identifier_ and a _type_ of component :
 
@@ -58,19 +58,25 @@ MapWatchDog_t map_watchdog;
 
 #### Component functionality
 
-* disconnect_from_ros
-* call_launch_file
-* how_many_client_from_type
-* get_connected_client_with_type
-* is_it_recent_enough
-* is_client_up
-* wait_for_client
-* wait_for_init
-* update
-* get_namespace 
+Self-management:
+
+* update : take into account what has been received through the subscribers (typically update parameter values by taking into account received values)
+* get_terminate : check if the component has to be killed
+* disconnect_from_ros : kill itself
+* get_namespace : return the name of the namespace in which is included
+
+Communication with other nodes:
+
+* wait_for_client : waits until the client is up (it needs to be on the same management topic) 
+* wait_for_init : waits for the initialization from the client specific side
+* is_client_up : check whether a client is up or not>
+* is_it_recent_enough : check if a given time is "recent" or not with respect to the node client frequency
+* call_launch_file : call a launch file. Corresponding nodes are to be launched in a namespace namespace_base_XX where XX is a unique id (provided by the getid service)
+* how_many_client_from_type : check the number of client nodes that have been observed up to now (watchdog) and return their number
+* get_connected_client_with_type : get the ClientDescriptors of all clients connected to the same management topic and of a certain type
 * management_cb
-* update_watchdog
-* get_watchdog
-* watchdog_cb
-* send_complete_node_death
-* send_local_node_death
+* update_watchdog : update the corresponding time in the watchdog map when a new message is received
+* get_watchdog : et the time of the last watchdog message for a particular component
+* watchdog_cb : send a watchdog message telling that the component is alive
+* send_complete_node_death : directly killing the node
+* send_local_node_death : order a node to kill itself
