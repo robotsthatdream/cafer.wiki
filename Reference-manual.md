@@ -71,10 +71,10 @@ Communication with other nodes:
 * wait_for_init : waits for the initialization from the client specific side
 * is_client_up : check whether a client is up or not>
 * is_it_recent_enough : check if a given time is "recent" or not with respect to the node client frequency
-* call_launch_file : call a launch file. Corresponding nodes are to be launched in a namespace namespace_base_XX where XX is a unique id (provided by the getid service)
+* call_launch_file : call a launch file. Corresponding nodes are to be launched in a namespace with a unique id (provided by the getid service)
 * how_many_client_from_type : check the number of client nodes that have been observed up to now (watchdog) and return their number
 * get_connected_client_with_type : get the ClientDescriptors of all clients connected to the same management topic and of a certain type
-* management_cb
+* management_cb : it is a callback related to what to do when a management message is received
 * update_watchdog : update the corresponding time in the watchdog map when a new message is received
 * get_watchdog : et the time of the last watchdog message for a particular component
 * watchdog_cb : send a watchdog message telling that the component is alive
