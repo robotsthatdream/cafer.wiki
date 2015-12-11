@@ -23,7 +23,7 @@ First, a node and its component are created in the [basic_example_launch_set_nod
 </launch>
 ```
 
-This launch file executes the cafer_core service named _getid_ (which provides a unique ID for each node); defines a set of parameters, and executes the CPP file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used.
+This launch file executes the cafer_core service named _getid_ (which provides a unique ID for each node); defines a set of parameters, and executes the CPP file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them.
 
 Now, let's take a look to the funcitonality of the node (basic_example_launch_set_nodes.cpp):
 ```cpp
@@ -57,5 +57,29 @@ int main(int argc, char **argv){
   ROS_INFO_STREAM("Launching "<<nb_nodes<<" new nodes (name="<<ros::this_node::getName()<<")");
 ```
 
+The number of nodes _nb_nodes_ to be created is defined, and the previously defined parameters are read. 
 
+```cpp
 
+ /** Create component, in charge of calling the launch file creating the new nodes */
+  cafer_core::Component<DummyClient> cc(management_topic, type);
+  cc.wait_for_init();
+  sleep(3);
+  std::string basic_example_new_node_launch =  ros::package::getPath("cafer_core")+"/launch/basic_example_new_node.launch";
+
+```
+
+The node component is created using the parameter values, and a launch file which creates new nodes is identified.
+
+```cpp
+  /** New nodes to be created */
+  for(int i=0; i < nb_nodes; i++){
+    ROS_INFO_STREAM("Params : " << " " << ns << " " << management_topic << " " << type << " " << nb_nodes << " " << freq);
+    cc.call_launch_file(basic_example_new_node_launch,ns + "/basic_node");
+  }
+
+  cc.spin();
+  return 0;
+```
+
+This component calls the previous launch file as many time as defined in _nb_nodes_. Finally, the node spins (unnecesary for this example) and exits.
