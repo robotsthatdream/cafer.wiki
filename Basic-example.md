@@ -120,4 +120,4 @@ int main(int argc, char **argv){
 }
 ```
 
-I omit the DummyClient because is exactly the same one than before. This code is very simple, and it just creates a node and its component, and iterates until the node is killed.
+The DummyClient is omitted because it is exactly the same one than before. This code is very simple, and it just creates a node and its component, and it iterates until the node is killed.
