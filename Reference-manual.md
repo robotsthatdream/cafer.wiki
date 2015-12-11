@@ -79,7 +79,3 @@ Communication with other nodes:
 * watchdog_cb : send a watchdog message telling that the component is alive
 * send_complete_node_death : directly killing the node
 * send_local_node_death : order a node to kill itself
-
-## Workflow example
-
-TBD
