@@ -2,7 +2,7 @@
 
 As CAFER runs on ROS, any example is composed of nodes, topics and servers. It is contained into .launch, .cpp and .hpp files, and it has to be run using the _roslaunch_ and _rosrun_ commands.
 
-## A CAFER example funcitonality
+## A CAFER example
 A simple example has been created to better explain CAFER's functionality. The example files are locates in the folder "src/cafer_core/src/basic_example/". Some nodes are created, and communicate among them using a main manager topic.
 
 First, a node and its component are created in the [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_launch_set_nodes.cpp) file, and executed by the (basic_example_launch_set_nodes.launch)[https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_launch_set_nodes.launch] file. The component creates the management topic to be used along the example called _/basic_topic_, and another two nodes (and their correspondant components). Afterwards, it dies while the topic and other nodes remain alive. Let's check the launch code, [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_launch_set_nodes.cpp):
