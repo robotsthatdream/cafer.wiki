@@ -27,7 +27,7 @@ This launch file executes the cafer_core service named _getid_ (which provides a
 
 It's revelevant to mention the _output="screen"_ option of the node. If this option is provided the node will be able to print in the stardard output (usually a terminal).
 
-Now, let's take a look to the funcitonality of the node, (basic_example_launch_set_nodes.launch)[https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_launch_set_nodes.launch]:
+Now, let's take a look to the funcitonality of the node, [basic_example_launch_set_nodes.launch](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_launch_set_nodes.launch):
 
 ```cpp
 class DummyClient {
@@ -85,6 +85,6 @@ The node component is created using the parameter values, and a launch file whic
   return 0;
 ```
 
-This component calls the previous launch file as many time as defined in _nb_nodes_. Finally, the node spins (unnecesary for this example) and exits. Let's chech the code on this launch file, (basic_example_new_node_launch.launch)[https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_new_node.launch]:
+This component calls the previous launch file as many time as defined in _nb_nodes_. Finally, the node spins (unnecesary for this example) and exits. Let's chech the code on this launch file, [basic_example_new_node_launch.launch](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_new_node.launch):
 
 
