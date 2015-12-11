@@ -37,7 +37,7 @@ public:
 };
 ```
 
-A dummy client is created, with a dummy publisher. A similar client would have the code related to our experiment, but it is not used in this example. We just needed to execute a component.
+A dummy client is created, with a dummy publisher. A similar class would make the link to the code of our experiment, but it is not used in this example (so the _dummy_ name). 
 
 ```cpp
 int main(int argc, char **argv){
