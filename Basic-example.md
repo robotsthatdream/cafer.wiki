@@ -173,12 +173,35 @@ It is also possible to kill all the nodes linked to a management topic, [basic_e
   sleep(3);
 
   cc.spin();
+  }
+```
 
+Once the node and its component are created, this component is spinned to communicate with the other nodes using the same topic. If the node does not spin it will not be able to identify the other existing nodes.
+
+```cpp
   /** Check the number of current nodes */
   int nb_nodes_to_kill = cc.how_many_client_from_type(type);
   std::vector<cafer_core::ClientDescriptor> ntk;
   if (nb_nodes_to_kill > 0){
     ROS_INFO_STREAM(nb_nodes_to_kill <<" nodes of type " << type << " to be killed");
     cc.get_connected_client_with_type(type, ntk);
+
+  /** Kill the nodes */
+  for (int i=0; i < nb_nodes_to_kill; i++){
+    cc.send_local_node_death(ntk[i].ns, ntk[i].id);
+    int cpt=10;
+    while (cc.is_client_up(ntk[0].ns, ntk[0].id) && (cpt>0)) {
+      ROS_INFO_STREAM("The node " << ntk[0].id << " is up.");      
+      cc.spin();
+      cc.sleep();
+      sleep(1);
+      cpt--;
+    }
   }
+
+  /** Check the number of nodes killed */
+  ROS_INFO_STREAM(cc.how_many_client_from_type(type) <<" nodes available of type " << type);
+
+  return 0;
 ```
+It checks the number of nodes available with the same type, and the component sends them an order to be killed. Finally, It's checked if any node with the same type is still alive.
