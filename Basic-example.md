@@ -121,3 +121,43 @@ int main(int argc, char **argv){
 ```
 
 The DummyClient is omitted because it is exactly the same one than before. This code is very simple, and it just creates a node and its component, and it iterates until the node is killed.
+
+At this point two nodes are created, linked to the same management topic. Some actions can be executed on this environment. For example, changing the frecuency of the message exchanges, [basic_example_change_frequency](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_change_frequency.cpp)
+
+
+```cpp
+int main(int argc, char **argv){
+
+  int freq_value = 10;
+  if (argc != 3){
+    ROS_INFO_STREAM("Correct use : rosrun  cafer_core  basic_example_change_frequency  management_topic freq_value");
+    return 0;
+  } else {
+    std::stringstream ss (argv[2]);    
+    ss >> freq_value;    
+  }
+
+  ros::init(argc, argv, "change_freq_node");		
+  ros::NodeHandle nh;
+  std::string management_topic = argv[1];
+  ROS_INFO_STREAM("management_topic" << management_topic);
+  ros::Publisher p=nh.advertise<cafer_core::Management>(management_topic,freq_value);
+
+  sleep(1);  
+
+  cafer_core::Management msg;
+  msg.type=cafer_core::CHG_FREQ;
+  msg.src_node="";
+  msg.src_id=-1;
+  msg.dest_node="all";
+  msg.dest_id=-1;
+  msg.data_int=0;
+  msg.data_flt=freq_value;
+  msg.data_str="";
+
+  ROS_INFO_STREAM("Publishing the message to change frequency");
+  p.publish(msg);
+
+  return 0;
+}
+```
