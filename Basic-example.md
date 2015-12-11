@@ -23,7 +23,9 @@ First, a node and its component are created in the [basic_example_launch_set_nod
 </launch>
 ```
 
-This launch file executes the cafer_core service named _getid_ (which provides a unique ID for each node); defines a set of parameters, and executes the CPP file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them.
+This launch file executes the cafer_core service named _getid_ (which provides a unique ID for each node); defines a set of parameters, and executes the CPP file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them. 
+
+It's revelevant to mention the _output="screen"_ option of the node. If this option is provided the node will be able to print in the stardard output (usually a terminal).
 
 Now, let's take a look to the funcitonality of the node (basic_example_launch_set_nodes.cpp):
 ```cpp
