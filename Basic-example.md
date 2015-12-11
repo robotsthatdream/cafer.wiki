@@ -119,3 +119,5 @@ int main(int argc, char **argv){
   return 0;
 }
 ```
+
+I omit the DummyClient because is exactly the same one than before. This code is very simple, and it just creates a node and its component, and iterates until the node is killed.
