@@ -122,13 +122,13 @@ int main(int argc, char **argv){
 
 The DummyClient is omitted because it is exactly the same one than before. This code is very simple, and it just creates a node and its component, and it iterates until the node is killed.
 
-At this point two nodes are created, linked to the same management topic. Some actions can be executed on this environment. For example, changing the frecuency of the message exchanges, [basic_example_change_frequency](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_change_frequency.cpp)
+At this point two nodes are created, linked to the same management topic. Some actions can be executed on this environment. For example, changing the frecuency of the message exchanges, [basic_example_change_frequency](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_change_frequency.cpp):
 
 
 ```cpp
 int main(int argc, char **argv){
 
-  int freq_value = 10;
+  int freq_value;
   if (argc != 3){
     ROS_INFO_STREAM("Correct use : rosrun  cafer_core  basic_example_change_frequency  management_topic freq_value");
     return 0;
@@ -161,3 +161,6 @@ int main(int argc, char **argv){
   return 0;
 }
 ```
+
+This node receives as inputs the _management topic_ name to send the change message, and the desired _frequency_ value. It creates the correspondant message and sends it to the topic. The already existing nodes will receive this message and will update their frecuency rate value.
+
