@@ -164,3 +164,21 @@ int main(int argc, char **argv){
 
 This node receives as inputs the _management topic_ name to send the change message, and the desired _frequency_ value. It creates the correspondant message and sends it to the topic. The already existing nodes will receive this message and will update their frecuency rate value.
 
+It is also possible to kill all the nodes linked to a management topic, [basic_example_kill_node_topic_type](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_kill_node_topic_type.cpp):
+
+```cpp
+/** Create component, in charge of calling the nodes to kill themself*/
+  cafer_core::Component<DummyClient> cc(management_topic, type);
+  cc.wait_for_init();
+  sleep(3);
+
+  cc.spin();
+
+  /** Check the number of current nodes */
+  int nb_nodes_to_kill = cc.how_many_client_from_type(type);
+  std::vector<cafer_core::ClientDescriptor> ntk;
+  if (nb_nodes_to_kill > 0){
+    ROS_INFO_STREAM(nb_nodes_to_kill <<" nodes of type " << type << " to be killed");
+    cc.get_connected_client_with_type(type, ntk);
+  }
+```
