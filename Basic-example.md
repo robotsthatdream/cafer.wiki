@@ -214,8 +214,7 @@ _roslaunch cafer_core basic_example_launch_set_nodes.launch_
 
 To check if the nodes and the topic have been correctly created:
 
-_rostopic list_
-_rosnode list_
+_rostopic list & rosnode list_
 
 To change the frecuency value :
 
