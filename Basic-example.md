@@ -85,6 +85,37 @@ The node component is created using the parameter values, and a launch file whic
   return 0;
 ```
 
-This component calls the previous launch file as many time as defined in _nb_nodes_. Finally, the node spins (unnecesary for this example) and exits. Let's chech the code on this launch file, [basic_example_new_node_launch.launch](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_new_node.launch):
+This component calls the previous launch file as many time as defined in _nb_nodes_. Finally, the node spins (unnecesary for this example) and exits. Let's check the code on this launch file, [basic_example_new_node_launch.launch](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_new_node.launch):
 
+```cpp
+<launch>
+  <node name="basic_example_new_node" pkg="cafer_core" type="basic_example_new_node" ns="$(arg ns)" output="screen" />
+</launch>
+```
 
+A simple code just executing the _basic_example_new_node_. Let's check now the functionality of the node [basic_example_new_node](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_new_node.cpp):
+
+```cpp
+int main(int argc, char **argv){
+
+  cafer_core::init(argc,argv,"basic_example_new_node");
+
+  std::string management_topic,type;
+  double freq;
+  cafer_core::ros_nh->getParam("/basic_example_ns/basic_example_launch_set_nodes/management_topic",management_topic);  
+  cafer_core::ros_nh->getParam("/basic_example_ns/basic_example_launch_set_nodes/type",type); 
+  cafer_core::ros_nh->getParam("/basic_example_ns/basic_example_launch_set_nodes/frequency",freq);
+  ROS_INFO_STREAM("Management topic for new node: "<<management_topic<< " ; Namespace: "<<cafer_core::ros_nh->getNamespace());
+
+  cafer_core::Component<DummyClient> cc(management_topic,type,freq);
+  cc.wait_for_init();
+
+  while(ros::ok()&&(!cc.get_terminate())) {
+    cc.spin();
+    cc.update();
+    cc.sleep();
+  }
+
+  return 0;
+}
+```
