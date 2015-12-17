@@ -3,9 +3,9 @@
 As CAFER runs on ROS, any example is composed of nodes, topics and servers. It is contained into .launch, .cpp and .hpp files, and it has to be run using the _roslaunch_ and _rosrun_ commands.
 
 ## A CAFER example
-A simple example has been created to better explain CAFER's functionality. The example files are locates in the folder "src/cafer_core/src/basic_example/". Some nodes are created, and communicate among them using a main manager topic.
+A simple example has been created to better explain CAFER's functionality. The example files are locates in the folder "src/cafer_core/example/". Some nodes are created, and communicate among them using a main manager topic.
 
-First, a node and its component are created in the [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_launch_set_nodes.cpp) file, and executed by the (basic_example_launch_set_nodes.launch)[https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_launch_set_nodes.launch] file. The component creates the management topic to be used along the example called _/basic_topic_, and another two nodes (and their correspondant components). Afterwards, it dies while the topic and other nodes remain alive. Let's check the launch code, [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_launch_set_nodes.cpp):
+First, a node and its component are created in the [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/example/basic_example_launch_set_nodes.cpp) file, and executed by the [basic_example_launch_set_nodes.launch](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_launch_set_nodes.launch) file. The component creates the management topic to be used along the example called _/basic_topic_, and another two nodes (and their correspondant components). Afterwards, it dies while the topic and other nodes remain alive. Let's check the launch code, [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/example/basic_example_launch_set_nodes.cpp):
 
 ```cpp
 <launch>
@@ -93,7 +93,7 @@ This component calls the previous launch file as many time as defined in _nb_nod
 </launch>
 ```
 
-A simple code just executing the _basic_example_new_node_. Let's check now the functionality of the node [basic_example_new_node](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_new_node.cpp):
+A simple code just executing the _basic_example_new_node_. Let's check now the functionality of the node [basic_example_new_node](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/example/basic_example_new_node.cpp):
 
 ```cpp
 int main(int argc, char **argv){
@@ -122,7 +122,7 @@ int main(int argc, char **argv){
 
 The DummyClient is omitted because it is exactly the same one than before. This code is very simple, and it just creates a node and its component, and it iterates until the node is killed.
 
-At this point two nodes are created, linked to the same management topic. Some actions can be executed on this environment. For example, changing the frecuency of the message exchanges, [basic_example_change_frequency](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_change_frequency.cpp):
+At this point two nodes are created, linked to the same management topic. Some actions can be executed on this environment. For example, changing the frecuency of the message exchanges, [basic_example_change_frequency](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/example/basic_example_change_frequency.cpp):
 
 
 ```cpp
@@ -164,7 +164,7 @@ int main(int argc, char **argv){
 
 This node receives as inputs the _management topic_ name to send the change message, and the desired _frequency_ value. It creates the correspondant message and sends it to the topic. The already existing nodes will receive this message and will update their frecuency rate value.
 
-It is also possible to kill all the nodes linked to a management topic, [basic_example_kill_node_topic_type](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/basic_example/basic_example_kill_node_topic_type.cpp):
+It is also possible to kill all the nodes linked to a management topic, [basic_example_kill_node_topic_type](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/example/basic_example_kill_node_topic_type.cpp):
 
 ```cpp
 /** Create component, in charge of calling the nodes to kill themself*/
