@@ -24,7 +24,7 @@ When CAFER is initialed a service is available:
 
 ## Component specification
 
-The class Component is implemented in the files [component.hpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/component.hpp) and [component.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/component.cpp)
+The class Component is implemented in the files [component.hpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/include/cafer_core/component.hpp) and [component.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/src/component.cpp)
 
 #### Component configuration
 
