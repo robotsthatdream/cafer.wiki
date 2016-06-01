@@ -1,42 +1,77 @@
-# Basic example
+# Example explanation (C++)
 
-As CAFER runs on ROS, any example is composed of nodes, topics and servers. It is contained into .launch, .cpp and .hpp files, and it has to be run using the _roslaunch_ and _rosrun_ commands.
+As CAFER runs on ROS, any example is composed of nodes, topics and services. It is contained into .launch, .cpp and .hpp files, and it has to be run using the _roslaunch_ and _rosrun_ commands.
 
-## A CAFER example
-A simple example has been created to better explain CAFER's functionality. The example files are locates in the folder "src/cafer_core/example/". Some nodes are created, and communicate among them using a main manager topic.
+A simple example has been created to better explain CAFER's functionality. In this example some nodes are created, and communicate among them using a main manager topic. 
+First, the basic services of CAFER are launched:
 
-First, a node and its component are created in the [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/example/basic_example_launch_set_nodes.cpp) file, and executed by the [basic_example_launch_set_nodes.launch](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_launch_set_nodes.launch) file. The component creates the management topic to be used along the example called _/basic_topic_, and another two nodes (and their correspondant components). Afterwards, it dies while the topic and other nodes remain alive. Let's check the launch code, [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/example/basic_example_launch_set_nodes.cpp):
+roslaunch cafer_core cafer.launch
+
+Then, a CAFER node and its correspodant component are created using the [basic_example_new_node.cpp](https://github.com/robotsthatdream/cafer/tree/master/example/basic_example_new_node.cpp) file, executed by a launch file [basic_example_new_node.launch](https://github.com/robotsthatdream/cafer/tree/master/launch/basic_example_new_node.launch):
 
 ```cpp
 <launch>
-  <node name="getid" pkg="cafer_core" type="getid" ns="/cafer_core" />
-
-  <arg name="ns" default="basic_example_ns"/>
-  <arg name="management_topic" default="/basic_topic"/>
-  <arg name="frequency" default="10"/>
-  <arg name="type" default="basic_type"/>
-  <node name="basic_example_launch_set_nodes" pkg="cafer_core" type="basic_example_launch_set_nodes" ns="$(arg ns)" output="screen">
+  <arg name="ns" default="basic_ns"/>
+  <arg name="name" default="basic_example_new_node"/>
+  <arg name="management_topic" default="basic_mgmt" />
+  <arg name="frequency" default="30"/>
+  <arg name="creator_ns" default="unset"/>
+  <arg name="creator_id" default="-1"/>
+  <node name="$(arg name)" pkg="cafer_core" type="basic_example_new_node" ns="$(arg ns)" output="screen" >
       <param name="frequency" type="double" value="$(arg frequency)" />
       <param name="management_topic" type="string" value="$(arg management_topic)" />
-      <param name="type" type="string" value="$(arg type)" />
+      <param name="creator_ns" type="string" value="$(arg creator_ns)"/>
+      <param name="creator_id" type="int" value="$(arg creator_id)"/>
+      <param name="created_ns" type="string" value="$(arg ns)"/>
   </node>
 </launch>
 ```
 
-This launch file executes the cafer_core service named _getid_ (which provides a unique ID for each node); defines a set of parameters, and executes the CPP file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them. 
+This launch file defines a set of parameters, and executes the CPP file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them. It's revelevant to mention the _output="screen"_ option of the node. If this option is provided the node will be able to print in the stardard output (usually a terminal). These paremeters values can be modified through the command line:
 
-It's revelevant to mention the _output="screen"_ option of the node. If this option is provided the node will be able to print in the stardard output (usually a terminal).
+roslaunch cafer_core basic_example_new_node.launch ns:=basic0 management_topic:=/basic_mgmt
 
-Now, let's take a look to the funcitonality of the node, [basic_example_launch_set_nodes.launch](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_launch_set_nodes.launch):
+The component creates the CAFER node called /basic_ns/basic_example_new_node, and the management topic to be used along the example, _/basic_mgmt.
+
+Now, let's take a look to the functionality of the node [basic_example_new_node.cpp](https://github.com/robotsthatdream/cafer/tree/master/example/basic_example_new_node.cpp):
 
 ```cpp
-class DummyClient {
-  boost::shared_ptr<ros::Publisher> dummy_p; 
+class DummyClient : public cafer_core::Component {
+    using cafer_core::Component::Component; // To inherit Component's constructor
+
+    cafer_core::shared_ptr<ros::Publisher> dummy_p;
+    long int n;
 public:
-  void connect_to_ros(void) {  }
-  void disconnect_from_ros(void) {dummy_p.reset();}
-  bool is_initialized(void){return true;}
-  void update(void) {  }
+    ~DummyClient()
+    { shutdown(); }
+
+    void client_connect_to_ros(void)
+    {
+        ROS_INFO_STREAM("DummyClient type=" << get_type() << " id=" << get_id() << " connecting to ROS");
+        dummy_p.reset(new ros::Publisher(my_ros_nh->advertise<std_msgs::Int64>("basic_example_topic", 10)));
+        _is_init = true;
+    }
+
+    void client_disconnect_from_ros(void)
+    {
+        ROS_INFO_STREAM("DummyClient type=" << get_type() << " id=" << get_id() << " disconnecting from ROS");
+        dummy_p.reset();
+    }
+
+    void update(void)
+    { }
+
+    void init()
+    { connect_to_ros(); }
+
+    void publish(int n)
+    {
+        if (is_connected_to_ros()) {
+            std_msgs::Int64 mi;
+            mi.data = n;
+            dummy_p->publish(mi);
+        }
+    }
 };
 ```
 
