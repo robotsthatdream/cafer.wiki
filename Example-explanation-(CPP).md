@@ -1,5 +1,7 @@
 # Example explanation (C++)
 
+New node
+--------
 As CAFER runs on ROS, any example is composed of nodes, topics and services. It is contained into .launch, .cpp and .hpp files, and it has to be run using the _roslaunch_ and _rosrun_ commands.
 
 A simple example has been created to better explain CAFER's functionality. This example shows how to define a simple CAFER client that does nothing but send a message containing a counter that is incremented in the node.
@@ -110,7 +112,8 @@ int main(int argc, char **argv)
 
 The parameters defined in the launch file are read, the dummy client is created, and the counter is published in a loop until the node receives a signal from the management topic to be killed, handled by the _get_terminate_ Component method. The _ros::ok_ method checks if the ROS' core is running. Within the loop, _spin_ is called to check the management topic, a value is published (initially 0), _sleep_ is called to respect the frecuency defined for the counter publisher, and the previous value is increased.
 
-
+Change frequency
+----------------
 At this point the CAFER node is created, linked to the management topic. Some actions can be executed on this environment. For example, changing the frecuency of the message exchanges, [basic_example_change_frequency](https://github.com/robotsthatdream/cafer/blob/master/example/basic_example_change_frequency.cpp):
 
 _rosrun cafer_core basic_example_change_frequency /basic_mgmt 40_
@@ -159,6 +162,8 @@ int main(int argc, char **argv)
 
 This node receives as input the _management topic_ name to send the change message, and the desired _frequency_ value. It creates the correspondant message and publish it to the topic. The already existing nodes will receive this message and will update their frecuency rate value.
 
+Kill node topic type
+--------------------
 It is also possible to kill all the nodes linked to a management topic, [basic_example_kill_node_topic_type](https://github.com/robotsthatdream/cafer/blob/master/example/basic_example_kill_node_topic_type.cpp). 
 
 _rosrun cafer_core basic_example_kill_node_topic_type /basic_mgmt basic_example_new_node_
