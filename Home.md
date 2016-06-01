@@ -12,4 +12,4 @@ IMPORTANT: CAFER is under development and should not be considered as stable now
 * [Example explanation (C++)] (https://github.com/robotsthatdream/cafer/wiki/Basic-example)
 * [Example explanation (Python)] TBD
 * [Reference Manual](https://github.com/robotsthatdream/cafer/wiki/Reference-Manual)
-* [Reference Documentation](http://robotsthatdream.github.io/annotated.html)
+* [Code Reference](http://robotsthatdream.github.io/annotated.html)
