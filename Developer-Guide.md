@@ -1,4 +1,7 @@
-#Developer Guide
+The Developer guide is organize as follow :
+
+* [Component]
+* [Data Manager]
 
 You can find the description of all Classes in the [Reference Documentation](http://robotsthatdream.github.io/annotated.html)
 
