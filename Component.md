@@ -9,7 +9,7 @@ The main element provided by CAFER is called _component_. A component is part of
 
 #### Message exchange
 
-The communication between the nodes is based on the exchange of messages using a topic called _/management_topic_. This topic is initialized by the same node that generates the namespace. This topic uses a type of message called [Management.msg](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/msg/Management.msg). Each component publishes its status to the _/management_topic_, and it subscribes to the same topic to receive the messages published by the other nodes connected to the same topic. Each component defines its own exchange rate with the management topic.
+The communication between the nodes is based on the exchange of messages using a topic called _/management_topic_. This topic is initialized by the same node that generates the namespace. This topic uses a type of message called [Management.msg](https://github.com/robotsthatdream/cafer/blob/master/msg/Management.msg). Each component publishes its status to the _/management_topic_, and it subscribes to the same topic to receive the messages published by the other nodes connected to the same topic. Each component defines its own exchange rate with the management topic.
 
 #### CAFER common services
 
