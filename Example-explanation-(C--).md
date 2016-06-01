@@ -2,12 +2,12 @@
 
 As CAFER runs on ROS, any example is composed of nodes, topics and services. It is contained into .launch, .cpp and .hpp files, and it has to be run using the _roslaunch_ and _rosrun_ commands.
 
-A simple example has been created to better explain CAFER's functionality. In this example some nodes are created, and communicate among them using a main manager topic. 
+A simple example has been created to better explain CAFER's functionality. This example shows how to define a simple CAFER client that does nothing but send a message containing a counter that is incremented in the node.
 First, the basic services of CAFER are launched:
 
-roslaunch cafer_core cafer.launch
+_roslaunch cafer_core cafer.launch_
 
-Then, a CAFER node and its correspodant component are created using the [basic_example_new_node.cpp](https://github.com/robotsthatdream/cafer/tree/master/example/basic_example_new_node.cpp) file, executed by a launch file [basic_example_new_node.launch](https://github.com/robotsthatdream/cafer/tree/master/launch/basic_example_new_node.launch):
+Then, a CAFER node and its correspodant component are created using the [basic_example_new_node.cpp](https://github.com/robotsthatdream/cafer/tree/master/example/basic_example_new_node.cpp) file, executed by a launch file [basic_example_new_node.launch](https://github.com/robotsthatdream/cafer/tree/master/launch/basic_example_new_node.launch). Let's take a look to the launcher code:
 
 ```cpp
 <launch>
@@ -29,11 +29,11 @@ Then, a CAFER node and its correspodant component are created using the [basic_e
 
 This launch file defines a set of parameters, and executes the CPP file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them. It's revelevant to mention the _output="screen"_ option of the node. If this option is provided the node will be able to print in the stardard output (usually a terminal). These paremeters values can be modified through the command line:
 
-roslaunch cafer_core basic_example_new_node.launch ns:=basic0 management_topic:=/basic_mgmt
+_roslaunch cafer_core basic_example_new_node.launch ns:=basic0 management_topic:=/basic_mgmt_
 
-The component creates the CAFER node called /basic_ns/basic_example_new_node, and the management topic to be used along the example, _/basic_mgmt.
+The component creates the CAFER node called _/basic0/basic_example_new_node_, the management topic to be used along the example, _/basic_mgmt_, and a topic called _/basic0/basic_example_new_node/basic_example_topic_ to publish the counter.
 
-Now, let's take a look to the functionality of the node [basic_example_new_node.cpp](https://github.com/robotsthatdream/cafer/tree/master/example/basic_example_new_node.cpp):
+Now, let's take a look to the functionality of the node [basic_example_new_node.cpp](https://github.com/robotsthatdream/cafer/tree/master/example/basic_example_new_node.cpp). First a dummy client is defined inheritating from the cafer_core::Component class, overriding its virtual methods.:
 
 ```cpp
 class DummyClient : public cafer_core::Component {
@@ -75,186 +75,174 @@ public:
 };
 ```
 
-A dummy client is created, with a dummy publisher. A similar class would make the link to the code of our experiment, but it is not used in this example (so the _dummy_ name). 
+The _init_ method is called during the execution of the Component constructor. This method calls to the Component's method _connect_to_ros_ method, which uses the overriden method _client_connect_to_ros_ of the dummy client to create a topic to publish the counter on it. The overriden _publish_ method is in charge of the publication. The destructor of the dummy client calls to the Component method _shutdown_, which deletes the previously generated topic using the overriden method _client_disconnect_from_ros_.
+
+A _main_ method executes the functionality of the CAFER node:
 
 ```cpp
-int main(int argc, char **argv){
-  
-  /** Parameters */
-  std::string management_topic, type, ns;  
-  int nb_nodes = 2;
-  double freq;
+int main(int argc, char **argv)
+{
+    cafer_core::init(argc, argv, "basic_example_new_node");
 
-  /**  New node */
-  cafer_core::init(argc, argv, "basic_example_launch_set_nodes");	
-     
-  cafer_core::ros_nh->getParam(ros::this_node::getName()+"/management_topic",management_topic);  
-  cafer_core::ros_nh->getParam(ros::this_node::getName()+"/type",type); 
-  cafer_core::ros_nh->getParam(ros::this_node::getName()+"/frequency",freq);
-  ns = cafer_core::ros_nh->getNamespace();
-  ROS_INFO_STREAM("Launching "<<nb_nodes<<" new nodes (name="<<ros::this_node::getName()<<")");
-```
+    std::string management_topic = "unset", type = "basic_example_new_node";
+    double freq;
+    cafer_core::ros_nh->getParam("management_topic", management_topic);
+    cafer_core::ros_nh->getParam("frequency", freq);
+    ROS_INFO_STREAM("Management topic for new node: " << management_topic << " ; Namespace: " <<
+                    cafer_core::ros_nh->getNamespace());
 
-The number of nodes _nb_nodes_ to be created is defined, and the previously defined parameters are read. 
+    DummyClient cc(management_topic, type, freq);
+    cc.wait_for_init();
 
-```cpp
+    int cpt = 0;
 
- /** Create component, in charge of calling the launch file creating the new nodes */
-  cafer_core::Component<DummyClient> cc(management_topic, type);
-  cc.wait_for_init();
-  sleep(3);
-  std::string basic_example_new_node_launch =  ros::package::getPath("cafer_core")+"/launch/basic_example_new_node.launch";
-
-```
-
-The node component is created using the parameter values, and a launch file which creates new nodes is identified.
-
-```cpp
-  /** New nodes to be created */
-  for(int i=0; i < nb_nodes; i++){
-    ROS_INFO_STREAM("Params : " << " " << ns << " " << management_topic << " " << type << " " << nb_nodes << " " << freq);
-    cc.call_launch_file(basic_example_new_node_launch,ns + "/basic_node");
-  }
-
-  cc.spin();
-  return 0;
-```
-
-This component calls the previous launch file as many time as defined in _nb_nodes_. Finally, the node spins (unnecesary for this example) and exits. Let's check the code on this launch file, [basic_example_new_node_launch.launch](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/launch/basic_example_new_node.launch):
-
-```cpp
-<launch>
-  <node name="basic_example_new_node" pkg="cafer_core" type="basic_example_new_node" ns="$(arg ns)" output="screen" />
-</launch>
-```
-
-A simple code just executing the _basic_example_new_node_. Let's check now the functionality of the node [basic_example_new_node](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/example/basic_example_new_node.cpp):
-
-```cpp
-int main(int argc, char **argv){
-
-  cafer_core::init(argc,argv,"basic_example_new_node");
-
-  std::string management_topic,type;
-  double freq;
-  cafer_core::ros_nh->getParam("/basic_example_ns/basic_example_launch_set_nodes/management_topic",management_topic);  
-  cafer_core::ros_nh->getParam("/basic_example_ns/basic_example_launch_set_nodes/type",type); 
-  cafer_core::ros_nh->getParam("/basic_example_ns/basic_example_launch_set_nodes/frequency",freq);
-  ROS_INFO_STREAM("Management topic for new node: "<<management_topic<< " ; Namespace: "<<cafer_core::ros_nh->getNamespace());
-
-  cafer_core::Component<DummyClient> cc(management_topic,type,freq);
-  cc.wait_for_init();
-
-  while(ros::ok()&&(!cc.get_terminate())) {
-    cc.spin();
-    cc.update();
-    cc.sleep();
-  }
-
-  return 0;
-}
-```
-
-The DummyClient is omitted because it is exactly the same one than before. This code is very simple, and it just creates a node and its component, and it iterates until the node is killed.
-
-At this point two nodes are created, linked to the same management topic. Some actions can be executed on this environment. For example, changing the frecuency of the message exchanges, [basic_example_change_frequency](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/example/basic_example_change_frequency.cpp):
-
-
-```cpp
-int main(int argc, char **argv){
-
-  int freq_value;
-  if (argc != 3){
-    ROS_INFO_STREAM("Correct use : rosrun  cafer_core  basic_example_change_frequency  management_topic freq_value");
-    return 0;
-  } else {
-    std::stringstream ss (argv[2]);    
-    ss >> freq_value;    
-  }
-
-  ros::init(argc, argv, "change_freq_node");		
-  ros::NodeHandle nh;
-  std::string management_topic = argv[1];
-  ROS_INFO_STREAM("management_topic" << management_topic);
-  ros::Publisher p=nh.advertise<cafer_core::Management>(management_topic,freq_value);
-
-  sleep(1);  
-
-  cafer_core::Management msg;
-  msg.type=cafer_core::CHG_FREQ;
-  msg.src_node="";
-  msg.src_id=-1;
-  msg.dest_node="all";
-  msg.dest_id=-1;
-  msg.data_int=0;
-  msg.data_flt=freq_value;
-  msg.data_str="";
-
-  ROS_INFO_STREAM("Publishing the message to change frequency");
-  p.publish(msg);
-
-  return 0;
-}
-```
-
-This node receives as inputs the _management topic_ name to send the change message, and the desired _frequency_ value. It creates the correspondant message and sends it to the topic. The already existing nodes will receive this message and will update their frecuency rate value.
-
-It is also possible to kill all the nodes linked to a management topic, [basic_example_kill_node_topic_type](https://github.com/robotsthatdream/cafer/blob/master/src/cafer_core/example/basic_example_kill_node_topic_type.cpp):
-
-```cpp
-/** Create component, in charge of calling the nodes to kill themself*/
-  cafer_core::Component<DummyClient> cc(management_topic, type);
-  cc.wait_for_init();
-  sleep(3);
-
-  cc.spin();
-  }
-```
-
-Once the node and its component are created, this component is spinned to communicate with the other nodes using the same topic. If the node does not spin it will not be able to identify the other existing nodes.
-
-```cpp
-  /** Check the number of current nodes */
-  int nb_nodes_to_kill = cc.how_many_client_from_type(type);
-  std::vector<cafer_core::ClientDescriptor> ntk;
-  if (nb_nodes_to_kill > 0){
-    ROS_INFO_STREAM(nb_nodes_to_kill <<" nodes of type " << type << " to be killed");
-    cc.get_connected_client_with_type(type, ntk);
-
-  /** Kill the nodes */
-  for (int i=0; i < nb_nodes_to_kill; i++){
-    cc.send_local_node_death(ntk[i].ns, ntk[i].id);
-    int cpt=10;
-    while (cc.is_client_up(ntk[0].ns, ntk[0].id) && (cpt>0)) {
-      ROS_INFO_STREAM("The node " << ntk[0].id << " is up.");      
-      cc.spin();
-      cc.sleep();
-      sleep(1);
-      cpt--;
+    while (ros::ok() && (!cc.get_terminate())) {
+        cc.spin();
+        cc.publish(cpt);
+        cc.update();
+        cc.sleep();
+        cpt++;
     }
-  }
-
-  /** Check the number of nodes killed */
-  ROS_INFO_STREAM(cc.how_many_client_from_type(type) <<" nodes available of type " << type);
-
-  return 0;
+    cc.shutdown();
+    return 0;
+}
 ```
-It checks the number of nodes available with the same type, and the component sends them an order to be killed. Finally, It's checked if any node with the same type is still alive.
 
-## Running the CAFER example
+The parameters defined in the launch file are read, the dummy client is created, and the counter is published in a loop until the node receives a signal from the management topic to be killed, handled by the _get_terminate_ Component method. The _ros::ok_ method checks if the ROS' core is running. Within the loop, _spin_ is called to check the management topic, a value is published (initially 0), _sleep_ is called to respect the frecuency defined for the counter publisher, and the previous value is increased.
 
-To create the nodes:
 
-_roslaunch cafer_core basic_example_launch_set_nodes.launch_
+At this point the CAFER node is created, linked to the management topic. Some actions can be executed on this environment. For example, changing the frecuency of the message exchanges, [basic_example_change_frequency](https://github.com/robotsthatdream/cafer/blob/master/example/basic_example_change_frequency.cpp):
 
-To check if the nodes and the topic have been correctly created:
+_rosrun cafer_core basic_example_change_frequency /basic_mgmt 40_
 
-_rostopic list & rosnode list_
+Let's take a look to its code:
 
-To change the frecuency value :
+```cpp
+int main(int argc, char **argv)
+{
 
-_rosrun cafer_core basic_example_change_frequency /basic_topic 50_
+    int freq_value = 10;
+    if (argc != 3) {
+        ROS_INFO_STREAM(
+                "Correct use : rosrun  cafer_core  basic_example_change_frequency  management_topic freq_value");
+        return 0;
+    }
+    else {
+        std::stringstream ss(argv[2]);
+        ss >> freq_value;
+    }
 
-To kill the created nodes :
+    ros::init(argc, argv, "change_freq_node");
+    ros::NodeHandle nh;
+    std::string management_topic = argv[1];
+    ROS_INFO_STREAM("management_topic" << management_topic);
+    ros::Publisher p = nh.advertise<cafer_core::Management>(management_topic, freq_value);
 
-_rosrun cafer_core basic_example_kill_node_topic_type /basic_topic basic_type_
+    sleep(1);
+
+    cafer_core::Management msg;
+    msg.type = cafer_core::CHG_FREQ;
+    msg.src_node = "";
+    msg.src_id = -1;
+    msg.dest_node = "all";
+    msg.dest_id = -1;
+    msg.data_int = 0;
+    msg.data_flt = freq_value;
+    msg.data_str = "";
+
+    ROS_INFO_STREAM("Publishing the message to change frequency");
+    p.publish(msg);
+
+    return 0;
+}
+```
+
+This node receives as input the _management topic_ name to send the change message, and the desired _frequency_ value. It creates the correspondant message and publish it to the topic. The already existing nodes will receive this message and will update their frecuency rate value.
+
+It is also possible to kill all the nodes linked to a management topic, [basic_example_kill_node_topic_type](https://github.com/robotsthatdream/cafer/blob/master/example/basic_example_kill_node_topic_type.cpp). 
+
+_rosrun cafer_core basic_example_kill_node_topic_type /basic_mgmt basic_example_new_node_
+
+In its code, an empty dummy client is created to inherit the functionalities of the Component class to the CAFER node:
+
+```cpp
+class DummyClient : public cafer_core::Component {
+    using cafer_core::Component::Component; // To inherit Component's constructor
+
+    long int n;
+public:
+    void client_disconnect_from_ros(void)
+    { }
+
+    void client_connect_to_ros(void)
+    { }
+
+    void init(void)
+    { }
+
+    void update(void)
+    { }
+};
+```
+
+Then the node functionalities are executed:
+
+```cpp
+int main(int argc, char **argv)
+{
+
+    /** Parameters */
+    std::string management_topic, type;
+
+    if (argc != 3) {
+        ROS_INFO_STREAM("Correct use : rosrun  cafer_core  basic_example_kill_node_topic_type  topic  type  ");
+        return 0;
+    }
+    else {
+        management_topic = argv[1];
+        type = argv[2];
+    }
+
+    /**  New node */
+    cafer_core::init(argc, argv, "basic_example_kill_node_topic_type");
+
+    // cafer_core::ros_nh->getParam("/basic_example_ns/basic_example_new_node/management_topic",management_topic);
+    // cafer_core::ros_nh->getParam("/basic_example_ns/basic_example_new_node/type",type);
+    ROS_INFO_STREAM("Killing nodes from topic " << management_topic << " and type " << type);
+
+    /** Create component, in charge of calling the nodes to kill themself*/
+    DummyClient cc(management_topic, type);
+    cc.wait_for_init();
+
+
+    /** Check the number of current nodes */
+    int nb_nodes_to_kill = cc.how_many_client_from_type(type);
+    std::vector<cafer_core::ClientDescriptor> ntk;
+    if (nb_nodes_to_kill > 0) {
+        ROS_INFO_STREAM(nb_nodes_to_kill << " nodes of type " << type << " to be killed");
+        cc.get_connected_client_with_type(type, ntk);
+    }
+
+    /** Kill the nodes */
+    for (int i = 0; i < nb_nodes_to_kill; i++) {
+        cc.send_local_node_death(ntk[i].ns, ntk[i].id);
+        int cpt = 10;
+        while (cc.is_client_up(ntk[i].ns, ntk[i].id) && (cpt > 0)) {
+            ROS_INFO_STREAM("The node " << ntk[i].id << " is still up.");
+            cc.spin();
+            cc.sleep();
+            sleep(1);
+            cpt--;
+        }
+        ROS_INFO_STREAM("The node " << ntk[i].id << " is down.");
+
+    }
+
+    /** Check the number of nodes killed */
+    ROS_INFO_STREAM(cc.how_many_client_from_type(type) << " nodes available of type " << type);
+
+    return 0;
+}
+```
+
+It checks the number of nodes available with the provided type, and the component sends them an order to be killed. Finally, It's checked if any node with the same type is still alive.
