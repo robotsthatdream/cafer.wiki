@@ -7,9 +7,9 @@ CAFER (Cognitive Architecture Framework based on Evolutionary Robotics) is a rob
 IMPORTANT: CAFER is under development and should not be considered as stable now.
 
 * [Compilation](https://github.com/robotsthatdream/cafer/blob/master/README.md)
+* [Reference Manual](https://github.com/robotsthatdream/cafer/wiki/Reference-Manual)
 * [Example execution (C++)](https://github.com/robotsthatdream/cafer/blob/master/example/README.md)
 * [Example execution (Python)] TBD
 * [Example explanation (C++)] (https://github.com/robotsthatdream/cafer/wiki/Basic-example)
 * [Example explanation (Python)] TBD
-* [Reference Manual](https://github.com/robotsthatdream/cafer/wiki/Reference-Manual)
 * [Code Reference](http://robotsthatdream.github.io/annotated.html)
