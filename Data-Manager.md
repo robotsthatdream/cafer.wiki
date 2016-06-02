@@ -30,7 +30,7 @@ And with the add_cb callback function, the manager store the data.
 ```
 The add method is specific to the container used.
 
-### Acces the data and the containers
+### The containers and Access the data
 
 Two version of the Manager class is provided to store the data : [ManagerMap](http://robotsthatdream.github.io/namespacecafer__core.html#aeeca41b38fe055782dcf37119bf4f44b) and [ManagerQueue](http://robotsthatdream.github.io/namespacecafer__core.html#ad7d7343715407a0e79a165ebd4aa335e)
 
