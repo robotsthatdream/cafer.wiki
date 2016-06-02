@@ -1,4 +1,4 @@
-The Developer guide is organize as follow :
+The main CAFER elements are:
 
 * [Component](https://github.com/robotsthatdream/cafer/wiki/Component)
 * [Data Manager](https://github.com/robotsthatdream/cafer/wiki/Data-Manager)
