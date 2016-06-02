@@ -41,7 +41,10 @@ You can access the data in two different ways :
 * The method _get_ provide a random access to the data
 * The method _search_ provide a access to a specific data with a key  
 
+The [ManagerMap](http://robotsthatdream.github.io/namespacecafer__core.html#aeeca41b38fe055782dcf37119bf4f44b) is a typedef of [Manager<Msg, std::unordered_map<u_int32_t, Msg>>](http://robotsthatdream.github.io/classcafer__core_1_1_manager_3_01_msg_00_01std_1_1unordered__map_3_01u__int32__t_00_01_msg_01_4_01_4.html). The both semantics are allowed but for a lighter and more readable code it is better to use the [ManagerMap](http://robotsthatdream.github.io/namespacecafer__core.html#aeeca41b38fe055782dcf37119bf4f44b) word.
+
 #### ManagerQueue
 The [ManagerQueue](http://robotsthatdream.github.io/namespacecafer__core.html#ad7d7343715407a0e79a165ebd4aa335e) store his data in a [std::deque](http://www.cplusplus.com/reference/deque/deque/) that is a double ended queue. You can append and access to both ends. But in this case, the _ManagerQueue_ is use as a FIFO (First In First Out) container. So, this Data Manager behave like a buffer where stored the data only to use them in a short time scale. 
 You can access the data by the method _get_. _get_ return the first element added.
 
+The [ManagerQueue](http://robotsthatdream.github.io/namespacecafer__core.html#ad7d7343715407a0e79a165ebd4aa335e) is a typedef of [Manager<Msg, std::deque<Msg>>](http://robotsthatdream.github.io/classcafer__core_1_1_manager_3_01_msg_00_01std_1_1deque_3_01_msg_01_4_01_4.html). The both semantics are allowed but for a lighter and more readable code it is better to use the [ManagerQueue](http://robotsthatdream.github.io/namespacecafer__core.html#ad7d7343715407a0e79a165ebd4aa335e) word.
