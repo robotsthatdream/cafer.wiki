@@ -28,7 +28,7 @@ Ok, let's look at the code of managermap_example.cpp.
     //create the data manager for the manager_test msg
     cafer_core::ManagerMap<cafer_core::manager_test> manager("example", "example1");
 ```
-First, we initiate the cafer_core. Then we retrieve the name of the topic. Finally, we instantiate the _ManagerMap_ with, as template argument, the type of message, and as argument his name and his description.
+First, we initiate the _cafer_core_. Then we retrieve the name of the topic. Finally, we instantiate the _ManagerMap_ with, as template argument, the type of message, and as argument his name and his description.
 
 Then we can start to listen to the topic.
 ```cpp
@@ -105,7 +105,7 @@ First, initiate the _cafer_core_ and the _ManagerQueue_.
     cafer_core::ManagerQueue<cafer_core::manager_test> manager("example", "example1");
 ``` 
 
-Then, Tell to the Manager to listen to the topic.
+Then, tell the manager to listen to the topic.
 ```cpp
     //listen to a specific topic
     manager.listen_to(topic);
