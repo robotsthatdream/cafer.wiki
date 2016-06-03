@@ -32,7 +32,7 @@ This launch file defines a set of parameters, and executes the Python file where
 
 _roslaunch cafer_core basic_example_launch_set_nodes.launch_
 
-Using the command _rosnode list & rostopic list_ we can check that a CAFER node named _/basic_ns/basic_example_new_node_ is generated. Also, a management topic called _/basic_ns/basic_example_new_node/basic_mgmt_ is created, together to the topic _/basic_ns/basic_example_new_node/basic_example_topic_, where the count is exposed. 
+Using the commands _rosnode list & rostopic list_ we can check that a CAFER node named _/basic_ns/basic_example_new_node_ is generated. Also, a management topic called _/basic_ns/basic_example_new_node/basic_mgmt_ is created, together to the topic _/basic_ns/basic_example_new_node/basic_example_topic_, where the count is exposed. 
 
 
 Now, let's take a look to the functionality of the node [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/python_wrapper/example_python/basic_example_launch_set_nodes.py). First a dummy client is defined inheritating from the cafer_core::Component class, overriding its virtual methods:
