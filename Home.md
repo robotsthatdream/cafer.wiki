@@ -1,6 +1,8 @@
 # The CAFER framework
 
-The core functionalities of CAFER are implemented in C++. Additionally, a wrapper has been created using [Boost.Python](http://www.boost.org/doc/libs/1_54_0/libs/python/doc/) to make its functionalities available in Python. As CAFER runs on ROS, any example is composed of nodes, topics and services. It is contained into .launch, .cpp and .py files, and it has to be run using the _roslaunch_ and _rosrun_ commands.
+The core functionalities of CAFER are implemented in C++. Additionally, a wrapper called [component_python.cpp](https://github.com/robotsthatdream/cafer/blob/python_wrapper/src/component_python.cpp) has been created using [Boost.Python](http://www.boost.org/doc/libs/1_54_0/libs/python/doc/) to make its functionalities available in Python.
+
+As CAFER runs on ROS, any example is composed of nodes, topics and services. It is contained into .launch, .cpp and .py files, and it has to be run using the _roslaunch_ and _rosrun_ commands.
 
 
 * [Compilation](https://github.com/robotsthatdream/cafer/blob/master/README.md)
