@@ -4,7 +4,6 @@ The core functionalities of CAFER are implemented in C++. Additionally, a wrappe
 
 As CAFER runs on ROS, any example is composed of nodes, topics and services. It is contained into .launch, .cpp and .py files, and it has to be run using the _roslaunch_ and _rosrun_ commands.
 
-
 * [Compilation](https://github.com/robotsthatdream/cafer/blob/master/README.md)
 * [Reference Manual](https://github.com/robotsthatdream/cafer/wiki/Reference-Manual)
 * [Example execution (C++)](https://github.com/robotsthatdream/cafer/blob/master/example/README.md)
