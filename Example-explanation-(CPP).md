@@ -2,8 +2,6 @@
 
 New node
 --------
-As CAFER runs on ROS, any example is composed of nodes, topics and services. It is contained into .launch, .cpp and .hpp files, and it has to be run using the _roslaunch_ and _rosrun_ commands.
-
 A simple example has been created to better explain CAFER's functionality. This example shows how to define a simple CAFER client that does nothing but send a message containing a counter that is incremented in the node.
 First, the basic services of CAFER are launched:
 
