@@ -6,7 +6,7 @@ Node generation
 --------------------------------
 First, the basic services of CAFER are launched. 
 
-roslaunch cafer_core cafer.launch
+_roslaunch cafer_core cafer.launch_
 
 Then, a CAFER node and its correspodant component are created using the [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/python_wrapper/example/basic_example_launch_set_nodes.cpp) file, executed by a launch file [basic_example_launch_set_nodes.launch](https://github.com/robotsthatdream/cafer/blob/python_wrapper/launch/basic_example_launch_set_nodes.launch). Let's take a look to the launcher code:
 
