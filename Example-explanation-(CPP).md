@@ -250,4 +250,8 @@ int main(int argc, char **argv)
 }
 ```
 
-It checks the number of nodes available with the provided type, and the component sends them an order to be killed. Finally, It's checked if any node with the same type is still alive.
+It checks the number of nodes available with the provided type, and the component sends them an order to be killed. Finally, It's checked if any node with the same type is still alive
+
+
+
+
