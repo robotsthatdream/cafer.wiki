@@ -1,39 +1,40 @@
-# Example explanation (C++)
+# Example explanation (Python)
 
-New node
---------
-A simple example has been created to better explain CAFER's functionality. This example shows how to define a simple CAFER client that does nothing but send a message containing a counter that is incremented in the node.
-First, the basic services of CAFER are launched:
+Creating and deleting nodes
+--------------------------------
 
-_roslaunch cafer_core cafer.launch_
+A simple example has been created to better explain CAFER's functionality using Python. This example shows how to define a simple CAFER node creating and deleting another 2 CAFER nodes. 
 
-Then, a CAFER node and its correspodant component are created using the [basic_example_new_node.cpp](https://github.com/robotsthatdream/cafer/tree/master/example/basic_example_new_node.cpp) file, executed by a launch file [basic_example_new_node.launch](https://github.com/robotsthatdream/cafer/tree/master/launch/basic_example_new_node.launch). Let's take a look to the launcher code:
+First, the basic services of CAFER are launched, and then, a CAFER node and its correspodant component are created using the [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/python_wrapper/example_python/basic_example_launch_set_nodes.py) file, executed by a launch file [basic_example_launch_set_nodes_python.launch](https://github.com/robotsthatdream/cafer/blob/python_wrapper/launch/basic_example_launch_set_nodes_python.launch). Let's take a look to the launcher code:
 
 ```cpp
 <launch>
-  <arg name="ns" default="basic_ns"/>
-  <arg name="name" default="basic_example_new_node"/>
-  <arg name="management_topic" default="basic_mgmt" />
-  <arg name="frequency" default="30"/>
+  <node name="getid" pkg="cafer_core" type="getid" ns="/cafer_core" />
+
+  <arg name="ns" default="basic_example_ns"/>
+  <arg name="management_topic" default="/basic_topic_mgmt"/>
+  <arg name="frequency" default="10"/>
   <arg name="creator_ns" default="unset"/>
   <arg name="creator_id" default="-1"/>
-  <node name="$(arg name)" pkg="cafer_core" type="basic_example_new_node" ns="$(arg ns)" output="screen" >
+  <arg name="nb_nodes" default="2"/>
+  <arg name="type_value" default="basic_example_launch_set_nodes"/>
+  <node name="basic_example_launch_set_nodes" pkg="cafer_core" type="basic_example_launch_set_nodes.py" ns="$(arg ns)" output="screen">
       <param name="frequency" type="double" value="$(arg frequency)" />
       <param name="management_topic" type="string" value="$(arg management_topic)" />
       <param name="creator_ns" type="string" value="$(arg creator_ns)"/>
       <param name="creator_id" type="int" value="$(arg creator_id)"/>
       <param name="created_ns" type="string" value="$(arg ns)"/>
+      <param name="nb_nodes" type="int" value="$(arg nb_nodes)"/>
+      <param name="type_value" type="string" value="$(arg type_value)"/>
   </node>
 </launch>
 ```
 
-This launch file defines a set of parameters, and executes the CPP file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them. It's revelevant to mention the _output="screen"_ option of the node. If this option is provided the node will be able to print in the stardard output (usually a terminal). These paremeters values can be modified through the command line:
+This launch file defines first creates a CAFER node generating a unique ID each time is called, calling to the  [getid.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/getid.cpp) file. Then, it defines a set of parameters, and executes the Python file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them. It's revelevant to mention the _output="screen"_ option of the node. If this option is provided the node will be able to print in the stardard output (usually a terminal). The launch file is executed as:
 
-_roslaunch cafer_core basic_example_new_node.launch ns:=basic0 management_topic:=/basic_mgmt_
+roslaunch cafer_core basic_example_launch_set_nodes_python.launch 
 
-The component creates the CAFER node called _/basic0/basic_example_new_node_, the management topic to be used along the example, _/basic_mgmt_, and a topic called _/basic0/basic_example_new_node/basic_example_topic_ to publish the counter.
-
-Now, let's take a look to the functionality of the node [basic_example_new_node.cpp](https://github.com/robotsthatdream/cafer/tree/master/example/basic_example_new_node.cpp). First a dummy client is defined inheritating from the cafer_core::Component class, overriding its virtual methods.:
+Now, let's take a look to the functionality of the node [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/python_wrapper/example_python/basic_example_launch_set_nodes.py). First a dummy client is defined inheritating from the cafer_core::Component class, overriding its virtual methods:
 
 ```cpp
 class DummyClient : public cafer_core::Component {
