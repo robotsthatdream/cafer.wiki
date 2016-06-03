@@ -38,7 +38,7 @@ Now, let's take a look to the functionality of the node [basic_example_launch_se
 
 _chmod +x basic_example_launch_set_nodes.py_
 
- First a dummy client is defined inheritating from the cafer_core::Component class, overriding its virtual methods:
+First, a dummy client is defined inheritating from the cafer_core::Component class, overriding its virtual methods:
 
 ```python
 #!/usr/bin/python
@@ -52,8 +52,6 @@ import rospkg
 import component
 
 class DummyClient (component.Component) :
-	# def __init__(self,*args, **kwargs):
-	# 	super(DummyClient, self ).__init__(*args, **kwargs)
 
 	def client_connect_to_ros(self):
 		pass
