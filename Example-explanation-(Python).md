@@ -38,7 +38,7 @@ Now, let's take a look to the functionality of the node [basic_example_launch_se
 
 _chmod +x basic_example_launch_set_nodes.py_
 
-First, a dummy client is defined inheritating from the cafer_core::Component class, overriding its virtual methods:
+First, a dummy client is defined inheritating from the cafer_core::Component class, overriding its virtual methods to be able to access its functionality, but not adding any other functionality:
 
 ```python
 #!/usr/bin/python
@@ -68,9 +68,6 @@ class DummyClient (component.Component) :
 	def is_initialized (self):
 		return True
 ```
-
-The _init_ method is called during the execution of the Component constructor. This method calls to the Component's method _connect_to_ros_ method, which uses the overriden method _client_connect_to_ros_ of the dummy client to create a topic to publish the counter on it. The overriden _publish_ method is in charge of the publication. The destructor of the dummy client calls to the Component method _shutdown_, which deletes the previously generated topic using the overriden method _client_disconnect_from_ros_.
-
 A _main_ method executes the functionality of the CAFER node, encoded on the function _set_nodes_function_:
 
 ```python
@@ -190,5 +187,5 @@ def set_nodes_function():
 
 ```
 
-The parameters defined in the launch file are read, the dummy client is created, and the counter is published in a loop until the node receives a signal from the management topic to be killed, handled by the _get_terminate_ Component method. The _ros::ok_ method checks if the ROS' core is running. Within the loop, _spin_ is called to check the management topic, a value is published (initially 0), _sleep_ is called to respect the frecuency defined for the counter publisher, and the previous value is increased.
+The parameters defined in the launch file are read, the dummy client is created. 
 
