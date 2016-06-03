@@ -30,7 +30,10 @@ Then, a CAFER node and its correspodant component are created using the [basic_e
 
 This launch file defines a set of parameters, and executes the Python file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them. It's revelevant to mention the _output="screen"_ option of the node. If this option is provided the node will be able to print in the stardard output (usually a terminal). The launch file is executed as:
 
-roslaunch cafer_core basic_example_launch_set_nodes_python.launch 
+_roslaunch cafer_core basic_example_launch_set_nodes.launch_
+
+Using the command _rosnode list & rostopic list_ we can check that a CAFER node named _/basic_ns/basic_example_new_node_ is generated. Also, a management topic called _/basic_ns/basic_example_new_node/basic_mgmt_ is created, together to the topic _/basic_ns/basic_example_new_node/basic_example_topic_, where the count is exposed. 
+
 
 Now, let's take a look to the functionality of the node [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/python_wrapper/example_python/basic_example_launch_set_nodes.py). First a dummy client is defined inheritating from the cafer_core::Component class, overriding its virtual methods:
 
