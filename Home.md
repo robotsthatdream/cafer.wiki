@@ -13,4 +13,4 @@ As CAFER runs on ROS, any example is composed of nodes, topics and services. It 
 * [Example explanation (Python)](https://github.com/robotsthatdream/cafer/wiki/Example-explanation-(Python))
 * [Code Reference](http://robotsthatdream.github.io/namespacecafer__core.html)
 
-IMPORTANT: CAFER is under development and current version should not be considered as stable.
+IMPORTANT: CAFER is under development and the current version should not be considered as stable.
