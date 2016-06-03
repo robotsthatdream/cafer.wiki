@@ -187,5 +187,8 @@ def set_nodes_function():
 
 ```
 
-The parameters defined in the launch file are read, the dummy client is created. 
+The parameters defined in the launch file are read, and the dummy client is created. The launch file [basic_example_new_node.launch](https://github.com/robotsthatdream/cafer/blob/master/launch/basic_example_new_node.launch) is executed twice to run the other 2 CAFER nodes of the example, which keep listening to the management topic for any further action to be done.
 
+Then, this node checks that the 2 nodes have been created using the wrapper function _python_get_created_nodes_number_. If the Component is not aware of the creation of some node a mechanism shows the ID of the nodes the dummy client is aware of, and asks for a new acknowledgment signal from all the created nodes, checking again if all the nodes are up.
+
+If all of them are up, a kill signal is sent to the created nodes using the dummy client's function _kill_created_nodes_, checking all of them are down.
