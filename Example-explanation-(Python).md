@@ -71,13 +71,17 @@ class DummyClient (component.Component) :
 
 The _init_ method is called during the execution of the Component constructor. This method calls to the Component's method _connect_to_ros_ method, which uses the overriden method _client_connect_to_ros_ of the dummy client to create a topic to publish the counter on it. The overriden _publish_ method is in charge of the publication. The destructor of the dummy client calls to the Component method _shutdown_, which deletes the previously generated topic using the overriden method _client_disconnect_from_ros_.
 
-A _main_ method executes the functionality of the CAFER node:
+A _main_ method executes the functionality of the CAFER node, encoded on the function _set_nodes_function_:
 
 ```python
-def set_nodes_function():
+if __name__ == '__main__':
+	try:
+		set_nodes_function()
+	except rospy.ROSInterruptException:
+		pass
+}
 
-	## Parameters
-	nb_nodes = 2;
+def set_nodes_function():
 
 	''' New node '''
 	component.python_init('basic_example_launch_set_nodes')
@@ -184,152 +188,7 @@ def set_nodes_function():
 
 	print('Done.')
 
-if __name__ == '__main__':
-	try:
-		set_nodes_function()
-	except rospy.ROSInterruptException:
-		pass
-}
 ```
 
 The parameters defined in the launch file are read, the dummy client is created, and the counter is published in a loop until the node receives a signal from the management topic to be killed, handled by the _get_terminate_ Component method. The _ros::ok_ method checks if the ROS' core is running. Within the loop, _spin_ is called to check the management topic, a value is published (initially 0), _sleep_ is called to respect the frecuency defined for the counter publisher, and the previous value is increased.
 
-Change frequency
-----------------
-At this point the CAFER node is created, linked to the management topic. Some actions can be executed on this environment. For example, changing the frecuency of the message exchanges, [basic_example_change_frequency](https://github.com/robotsthatdream/cafer/blob/master/example/basic_example_change_frequency.cpp):
-
-_rosrun cafer_core basic_example_change_frequency /basic_mgmt 40_
-
-Let's take a look to its code:
-
-```cpp
-int main(int argc, char **argv)
-{
-
-    int freq_value = 10;
-    if (argc != 3) {
-        ROS_INFO_STREAM(
-                "Correct use : rosrun  cafer_core  basic_example_change_frequency  management_topic freq_value");
-        return 0;
-    }
-    else {
-        std::stringstream ss(argv[2]);
-        ss >> freq_value;
-    }
-
-    ros::init(argc, argv, "change_freq_node");
-    ros::NodeHandle nh;
-    std::string management_topic = argv[1];
-    ROS_INFO_STREAM("management_topic" << management_topic);
-    ros::Publisher p = nh.advertise<cafer_core::Management>(management_topic, freq_value);
-
-    sleep(1);
-
-    cafer_core::Management msg;
-    msg.type = cafer_core::CHG_FREQ;
-    msg.src_node = "";
-    msg.src_id = -1;
-    msg.dest_node = "all";
-    msg.dest_id = -1;
-    msg.data_int = 0;
-    msg.data_flt = freq_value;
-    msg.data_str = "";
-
-    ROS_INFO_STREAM("Publishing the message to change frequency");
-    p.publish(msg);
-
-    return 0;
-}
-```
-
-This node receives as input the _management topic_ name to send the change message, and the desired _frequency_ value. It creates the correspondant message and publish it to the topic. The already existing nodes will receive this message and will update their frecuency rate value.
-
-Kill node topic type
---------------------
-It is also possible to kill all the nodes linked to a management topic, [basic_example_kill_node_topic_type](https://github.com/robotsthatdream/cafer/blob/master/example/basic_example_kill_node_topic_type.cpp). 
-
-_rosrun cafer_core basic_example_kill_node_topic_type /basic_mgmt basic_example_new_node_
-
-In its code, an empty dummy client is created to inherit the functionalities of the Component class to the CAFER node:
-
-```cpp
-class DummyClient : public cafer_core::Component {
-    using cafer_core::Component::Component; // To inherit Component's constructor
-
-    long int n;
-public:
-    void client_disconnect_from_ros(void)
-    { }
-
-    void client_connect_to_ros(void)
-    { }
-
-    void init(void)
-    { }
-
-    void update(void)
-    { }
-};
-```
-
-Then the node functionalities are executed:
-
-```cpp
-int main(int argc, char **argv)
-{
-
-    /** Parameters */
-    std::string management_topic, type;
-
-    if (argc != 3) {
-        ROS_INFO_STREAM("Correct use : rosrun  cafer_core  basic_example_kill_node_topic_type  topic  type  ");
-        return 0;
-    }
-    else {
-        management_topic = argv[1];
-        type = argv[2];
-    }
-
-    /**  New node */
-    cafer_core::init(argc, argv, "basic_example_kill_node_topic_type");
-
-    // cafer_core::ros_nh->getParam("/basic_example_ns/basic_example_new_node/management_topic",management_topic);
-    // cafer_core::ros_nh->getParam("/basic_example_ns/basic_example_new_node/type",type);
-    ROS_INFO_STREAM("Killing nodes from topic " << management_topic << " and type " << type);
-
-    /** Create component, in charge of calling the nodes to kill themself*/
-    DummyClient cc(management_topic, type);
-    cc.wait_for_init();
-
-
-    /** Check the number of current nodes */
-    int nb_nodes_to_kill = cc.how_many_client_from_type(type);
-    std::vector<cafer_core::ClientDescriptor> ntk;
-    if (nb_nodes_to_kill > 0) {
-        ROS_INFO_STREAM(nb_nodes_to_kill << " nodes of type " << type << " to be killed");
-        cc.get_connected_client_with_type(type, ntk);
-    }
-
-    /** Kill the nodes */
-    for (int i = 0; i < nb_nodes_to_kill; i++) {
-        cc.send_local_node_death(ntk[i].ns, ntk[i].id);
-        int cpt = 10;
-        while (cc.is_client_up(ntk[i].ns, ntk[i].id) && (cpt > 0)) {
-            ROS_INFO_STREAM("The node " << ntk[i].id << " is still up.");
-            cc.spin();
-            cc.sleep();
-            sleep(1);
-            cpt--;
-        }
-        ROS_INFO_STREAM("The node " << ntk[i].id << " is down.");
-
-    }
-
-    /** Check the number of nodes killed */
-    ROS_INFO_STREAM(cc.how_many_client_from_type(type) << " nodes available of type " << type);
-
-    return 0;
-}
-```
-
-It checks the number of nodes available with the provided type, and the component sends them an order to be killed. Finally, It's checked if any node with the same type is still alive.
