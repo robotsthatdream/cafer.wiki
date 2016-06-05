@@ -5,8 +5,9 @@ A simple example has been created to better explain CAFER's functionality using 
 Node generation
 --------------------------------
 First, the basic services of CAFER are launched. 
-
-_roslaunch cafer_core cafer.launch_
+```
+roslaunch cafer_core cafer.launch
+```
 
 Then, a CAFER node and its corespondent component are created using the [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/python_wrapper/example/basic_example_launch_set_nodes.cpp) file, executed by a launch file [basic_example_launch_set_nodes.launch](https://github.com/robotsthatdream/cafer/blob/python_wrapper/launch/basic_example_launch_set_nodes.launch). Let's take a look to the launcher code:
 
@@ -30,7 +31,9 @@ Then, a CAFER node and its corespondent component are created using the [basic_e
 
 This launch file defines a set of parameters, and executes the Python file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them. It's revelevant to mention the _output="screen"_ option of the node. If this option is provided the node will be able to print in the stardard output (usually a terminal). The launch file is executed as:
 
-_roslaunch cafer_core basic_example_launch_set_nodes.launch_
+```
+roslaunch cafer_core basic_example_launch_set_nodes.launch
+```
 
 Using the commands _rosnode list & rostopic list_ we can check that a CAFER node named _/basic_ns/basic_example_new_node_ is generated. Also, a management topic called _/basic_ns/basic_example_new_node/basic_mgmt_ is created, together to the topic _/basic_ns/basic_example_new_node/basic_example_topic_, where the count is exposed. 
 
@@ -115,8 +118,9 @@ The parameters defined in the launch file are read, the dummy client is created,
 Change frequency
 ----------------
 At this point the CAFER node is created, linked to the management topic. Some actions can be executed on this environment. For example, changing the frecuency of the message exchanges, [basic_example_change_frequency](https://github.com/robotsthatdream/cafer/blob/master/example/basic_example_change_frequency.cpp):
-
-_rosrun cafer_core basic_example_change_frequency /basic_mgmt 40_
+```
+rosrun cafer_core basic_example_change_frequency /basic_mgmt 40
+```
 
 Let's take a look to its code:
 
@@ -166,7 +170,9 @@ Kill node topic type
 --------------------
 It is also possible to kill all the nodes linked to a management topic, [basic_example_kill_node_topic_type](https://github.com/robotsthatdream/cafer/blob/master/example/basic_example_kill_node_topic_type.cpp). 
 
-_rosrun cafer_core basic_example_kill_node_topic_type /basic_mgmt basic_example_new_node_
+```
+rosrun cafer_core basic_example_kill_node_topic_type /basic_mgmt basic_example_new_node
+```
 
 In its code, an empty dummy client is created to inherit the functionalities of the Component class to the CAFER node:
 
