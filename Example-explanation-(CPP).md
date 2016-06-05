@@ -1,6 +1,6 @@
 # Example explanation (C++)
 
-A simple example has been created to better explain CAFER's functionality using C++. This example shows how to define a simple CAFER client that does nothing but send a message containing a counter that is incremented in the node. It is used by other examples.
+A simple example has been created to better explain CAFER's functionality using C++. This example shows how to define a simple CAFER client that does nothing but send a message containing a counter that is incremented, together to other simple available use examples.
 
 Node generation
 --------------------------------
@@ -8,7 +8,7 @@ First, the basic services of CAFER are launched.
 
 _roslaunch cafer_core cafer.launch_
 
-Then, a CAFER node and its correspodant component are created using the [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/python_wrapper/example/basic_example_launch_set_nodes.cpp) file, executed by a launch file [basic_example_launch_set_nodes.launch](https://github.com/robotsthatdream/cafer/blob/python_wrapper/launch/basic_example_launch_set_nodes.launch). Let's take a look to the launcher code:
+Then, a CAFER node and its corespondent component are created using the [basic_example_launch_set_nodes.cpp](https://github.com/robotsthatdream/cafer/blob/python_wrapper/example/basic_example_launch_set_nodes.cpp) file, executed by a launch file [basic_example_launch_set_nodes.launch](https://github.com/robotsthatdream/cafer/blob/python_wrapper/launch/basic_example_launch_set_nodes.launch). Let's take a look to the launcher code:
 
 ```cpp
 <launch>
