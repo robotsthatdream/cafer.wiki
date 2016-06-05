@@ -32,11 +32,15 @@ First, the basic services of CAFER are launched, and then, a CAFER node and its 
 
 This launch file defines first creates a CAFER node generating a unique ID each time is called, calling to the  [getid.cpp](https://github.com/robotsthatdream/cafer/blob/master/src/getid.cpp) file. Then, it defines a set of parameters, and executes the Python file where the functionality of the node is contained. The parameters defined are the _namespace_ to add the node, a _management topic_ to share information between the different nodes of the exercise, the message exchange _frecuency_, and the _type_ of nodes to be used. These parameters are global for all the nodes of the example, and any of them can get them. It's revelevant to mention the _output="screen"_ option of the node. If this option is provided the node will be able to print in the stardard output (usually a terminal). The launch file is executed as:
 
-_roslaunch cafer_core basic_example_launch_set_nodes_python.launch_
+```
+roslaunch cafer_core basic_example_launch_set_nodes_python.launch
+```
 
 Now, let's take a look to the functionality of the node [basic_example_launch_set_nodes.py](https://github.com/robotsthatdream/cafer/blob/python_wrapper/example_python/basic_example_launch_set_nodes.py). This file has to be set as executable, both adding _#!/usr/bin/python_ at the beginning of the .py file, and providing the right permissions:
 
-_chmod +x basic_example_launch_set_nodes.py_
+```
+chmod +x basic_example_launch_set_nodes.py
+```
 
 First, a dummy client is defined inheritating from the cafer_core::Component class, overriding its virtual methods to be able to access its functionality, but not adding any other functionality:
 
